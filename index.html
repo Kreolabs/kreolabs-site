@@ -623,133 +623,40 @@
 
   .works-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
   }
 
-  .work-card:first-child { grid-column: span 2; }
+  .work-card:first-child { grid-column: span 2; grid-row: span 2; }
+  .work-card:first-child .mockup-laptop-wrap { justify-content: center; padding-bottom: 2rem; }
+  .work-card { text-decoration: none; }
+  .work-card .laptop-screen { aspect-ratio: 25 / 14; }
 
-  @media (max-width: 1100px) {
-    .works-grid { grid-template-columns: repeat(2, 1fr); }
-    .work-card:first-child { grid-column: span 2; }
-  }
-
-  @media (max-width: 700px) {
-    .works-grid { grid-template-columns: 1fr; }
-    .work-card:first-child { grid-column: span 1; }
-  }
-
-  /* ── OTOUCH SCREEN (miniature dans la card) ── */
-  /* ── MINIATURE O'TOUCH — version épurée ── */
-  .otouch-screen {
+  .work-card .laptop-screen img {
+    display: block;
     width: 100%;
-    height: 100%;
-    background: linear-gradient(170deg, #0e1a0a 0%, #1a2e10 60%, #0a1208 100%);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    font-family: 'DM Sans', sans-serif;
-    position: relative;
+    height: auto;
   }
 
-  /* halo décoratif */
-  .otouch-screen::before {
-    content: '';
-    position: absolute;
-    top: -40px; right: -40px;
-    width: 180px; height: 180px;
-    background: radial-gradient(circle, rgba(76,111,58,0.18) 0%, transparent 70%);
-    pointer-events: none;
+  .work-card:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px; }
+  .work-card:focus-visible .work-arrow { opacity: 1; transform: none; }
+
+  @media (769px <= width <= 1100px) {
+    .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .work-card:first-child { grid-row: auto; }
   }
 
-  /* nav minimaliste */
-  .ot-nav-min {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.55rem 0.9rem;
-    border-bottom: 1px solid rgba(76,111,58,0.15);
-    position: relative; z-index: 1;
+  @media (max-width: 768px) {
+    .works-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .work-card:first-child { grid-column: auto; grid-row: auto; }
+    .work-card .mockup-laptop-wrap,
+    .work-card:first-child .mockup-laptop-wrap { padding: 1.25rem 1rem 0; }
+    .work-card .laptop-outer { width: 100%; }
+    .work-info { gap: .75rem; }
   }
 
-  .ot-logo-min {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 0.9rem;
-    letter-spacing: 0.14em;
-    color: #58763F;
-  }
-
-  .ot-cta-min {
-    background: #2E6420;
-    color: #F8F4EC;
-    font-size: 0.48rem;
-    padding: 0.22rem 0.55rem;
-    font-family: 'Space Mono', monospace;
-    letter-spacing: 0.06em;
-    font-weight: 700;
-    border-radius: 2px;
-  }
-
-  /* hero centré */
-  .ot-hero-min {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0.5rem 1rem 0.8rem;
-    position: relative; z-index: 1;
-    gap: 0.3rem;
-  }
-
-  .ot-leaf-deco {
-    font-size: 1.1rem;
-    margin-bottom: 0.1rem;
-    opacity: 0.85;
-  }
-
-  .ot-eyebrow-min {
-    font-size: 0.42rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: #58763F;
-    font-family: 'Space Mono', monospace;
-    opacity: 0.9;
-  }
-
-  .ot-h1-min {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.45rem;
-    line-height: 0.95;
-    color: #F8F4EC;
-    letter-spacing: 0.02em;
-    margin: 0.15rem 0;
-  }
-
-  .ot-h1-min em {
-    font-style: italic;
-    color: #58763F;
-  }
-
-  .ot-sub-min {
-    font-size: 0.46rem;
-    color: rgba(248,244,236,0.52);
-    line-height: 1.55;
-    max-width: 90%;
-  }
-
-  .ot-btn-min {
-    display: inline-block;
-    margin-top: 0.35rem;
-    background: rgba(46,100,32,0.9);
-    color: #F8F4EC;
-    font-size: 0.44rem;
-    padding: 0.28rem 0.75rem;
-    font-family: 'Space Mono', monospace;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    border-radius: 2px;
+  @media (hover: none) {
+    .work-arrow { opacity: 1; transform: none; }
   }
 
   /* ── MODAL O'TOUCH ── */
@@ -1597,189 +1504,6 @@
     }
   }
 
-  /* ── MOJI SCREEN CONTENT (carte) ── */
-  .moji-screen {
-    width: 100%;
-    height: 100%;
-    background: #0D1F17;
-    display: flex;
-    flex-direction: column;
-    font-family: 'DM Sans', sans-serif;
-  }
-
-  .ms-banner {
-    background: #C9A84C;
-    color: #0D1F17;
-    text-align: center;
-    font-size: 0.38rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 0.18rem;
-    font-weight: 600;
-    flex-shrink: 0;
-  }
-
-  .ms-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.4rem 0.8rem;
-    background: rgba(13,31,23,0.9);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(201,168,76,0.15);
-    flex-shrink: 0;
-  }
-
-  .ms-logo-svg {
-    display: flex;
-    align-items: center;
-  }
-
-  .ms-nav-links {
-    display: flex;
-    gap: 0.8rem;
-  }
-
-  .ms-nav-links span {
-    font-size: 0.42rem;
-    color: rgba(245,240,232,0.55);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .ms-cta {
-    background: #C9A84C;
-    color: #0D1F17;
-    font-size: 0.42rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.2rem 0.55rem;
-    border-radius: 2px;
-    font-weight: 600;
-  }
-
-  .ms-hero {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0.8rem 1rem;
-    background: radial-gradient(ellipse at 30% 50%, rgba(26,61,43,0.9) 0%, #0D1F17 70%);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .ms-leaves {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .ms-leaf {
-    position: absolute;
-    font-size: 1.4rem;
-    opacity: 0.08;
-  }
-
-  .msl1 { top: 8%; right: 8%; transform: rotate(20deg); }
-  .msl2 { bottom: 12%; left: 5%; transform: rotate(-35deg); }
-  .msl3 { top: 40%; left: 12%; transform: rotate(8deg); font-size: 1rem; }
-
-  .ms-hero-logo {
-    margin-bottom: 0.6rem;
-  }
-
-  .ms-badge {
-    display: inline-block;
-    border: 1px solid #C9A84C;
-    color: #C9A84C;
-    font-size: 0.38rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    padding: 0.15rem 0.5rem;
-    margin-bottom: 0.55rem;
-    border-radius: 1px;
-  }
-
-  .ms-h1 {
-    font-size: 1.55rem;
-    line-height: 1.05;
-    color: #F5F0E8;
-    margin-bottom: 0.35rem;
-    font-family: 'Bebas Neue', sans-serif;
-    font-weight: 400;
-    letter-spacing: 0.02em;
-  }
-
-  .ms-h1 em {
-    color: #C9A84C;
-    font-style: italic;
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-  }
-
-  .ms-sub {
-    font-size: 0.52rem;
-    color: rgba(245,240,232,0.45);
-    margin-bottom: 0.7rem;
-    line-height: 1.4;
-    font-style: italic;
-  }
-
-  .ms-btns {
-    display: flex;
-    gap: 0.4rem;
-    margin-bottom: 0.8rem;
-  }
-
-  .ms-btn-p {
-    background: #C9A84C;
-    color: #0D1F17;
-    font-size: 0.44rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.28rem 0.8rem;
-    border-radius: 2px;
-    font-weight: 600;
-  }
-
-  .ms-btn-s {
-    border: 1px solid rgba(245,240,232,0.35);
-    color: #F5F0E8;
-    font-size: 0.44rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.28rem 0.8rem;
-    border-radius: 2px;
-  }
-
-  .ms-counters {
-    display: flex;
-    gap: 1.2rem;
-    justify-content: center;
-  }
-
-  .ms-counter {
-    text-align: center;
-  }
-
-  .ms-counter-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.1rem;
-    color: #C9A84C;
-    line-height: 1;
-  }
-
-  .ms-counter-label {
-    font-size: 0.35rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(245,240,232,0.4);
-    margin-top: 0.1rem;
-  }
-
   /* ── MODAL FAKE EXPERIENCE ── */
   #projectModal {
     position: fixed;
@@ -2540,122 +2264,65 @@
   </div>
 
   <div class="works-grid">
-    <div class="work-card" id="mojiCard">
+    <a class="work-card" id="moji" href="/projets/moji-guyane" aria-labelledby="moji-name">
       <div class="mockup-laptop-wrap">
         <div class="laptop-outer">
           <div class="laptop-lid">
             <div class="laptop-screen">
-              <div class="moji-screen">
-                <div class="ms-banner">Livraison offerte à partir de 75€ d'achat</div>
-                <div class="ms-nav">
-                  <div class="ms-logo-svg">
-                    <svg viewBox="0 0 220 110" width="52" height="26" xmlns="http://www.w3.org/2000/svg">
-                      <rect x="4" y="10" width="175" height="88" rx="4" ry="4" fill="none" stroke="#C9A84C" stroke-width="5"/>
-                      <text x="14" y="78" font-family="Arial Black,sans-serif" font-size="62" font-weight="900" fill="#C9A84C" letter-spacing="-2">MOJI</text>
-                      <circle cx="185" cy="18" r="9" fill="#7AC943"/>
-                      <g transform="translate(155,55) rotate(-30)">
-                        <ellipse cx="28" cy="12" rx="30" ry="13" fill="#7AC943"/>
-                        <ellipse cx="28" cy="12" rx="20" ry="8" fill="#5AAD30" opacity="0.6"/>
-                      </g>
-                    </svg>
-                  </div>
-                  <div class="ms-nav-links">
-                    <span>Nos Jus</span>
-                    <span>Notre Histoire</span>
-                    <span>Commander</span>
-                  </div>
-                  <span class="ms-cta">Commander</span>
-                </div>
-
-                <div class="ms-hero">
-                  <div class="ms-leaves">
-                    <span class="ms-leaf msl1">🌿</span>
-                    <span class="ms-leaf msl2">🌿</span>
-                    <span class="ms-leaf msl3">🍃</span>
-                  </div>
-                  <div class="ms-hero-logo">
-                    <svg viewBox="0 0 220 110" width="80" height="40" xmlns="http://www.w3.org/2000/svg">
-                      <rect x="4" y="10" width="175" height="88" rx="4" ry="4" fill="none" stroke="#C9A84C" stroke-width="4"/>
-                      <text x="14" y="78" font-family="Arial Black,sans-serif" font-size="62" font-weight="900" fill="#C9A84C" letter-spacing="-2">MOJI</text>
-                      <circle cx="185" cy="18" r="9" fill="#7AC943"/>
-                      <g transform="translate(155,55) rotate(-30)">
-                        <ellipse cx="28" cy="12" rx="30" ry="13" fill="#7AC943"/>
-                        <ellipse cx="28" cy="12" rx="20" ry="8" fill="#5AAD30" opacity="0.6"/>
-                      </g>
-                    </svg>
-                  </div>
-                  <p class="ms-badge">Guyane — 100% Naturel — Fait Maison</p>
-                  <h3 class="ms-h1">Le goût de la<br><em>Guyane,</em><br>en un verre.</h3>
-                  <p class="ms-sub">Jus frais pressés chaque matin, issus de notre terre.</p>
-                  <div class="ms-btns">
-                    <span class="ms-btn-p">Voir nos jus</span>
-                    <span class="ms-btn-s">Commander maintenant</span>
-                  </div>
-                  <div class="ms-counters">
-                    <div class="ms-counter">
-                      <div class="ms-counter-num">7</div>
-                      <div class="ms-counter-label">Saveurs</div>
-                    </div>
-                    <div class="ms-counter">
-                      <div class="ms-counter-num">100%</div>
-                      <div class="ms-counter-label">Naturel</div>
-                    </div>
-                    <div class="ms-counter">
-                      <div class="ms-counter-num">0%</div>
-                      <div class="ms-counter-label">Additifs</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <img src="/assets/portfolio/moji-accueil.webp" width="1250" height="700" alt="" loading="lazy" decoding="async">
             </div>
           </div>
           <div class="laptop-base"></div>
         </div>
       </div>
-
       <div class="work-info">
         <div>
-          <p class="work-tag">UI Design · E-commerce · Branding</p>
-          <h3 class="work-name">MOJI — Jus de Guyane</h3>
+          <p class="work-tag">Refonte e-commerce · UI Design</p>
+          <h3 class="work-name" id="moji-name">MOJI — Jus de Guyane</h3>
         </div>
-        <span class="work-arrow">Voir →</span>
+        <span class="work-arrow" aria-hidden="true">Voir →</span>
       </div>
-    </div>
+    </a>
 
-    <!-- ── CARD O'TOUCH ── -->
-    <div class="work-card" id="otouchCard">
+    <a class="work-card" id="tataku" href="/projets/tataku" aria-labelledby="tataku-name">
       <div class="mockup-laptop-wrap">
         <div class="laptop-outer">
           <div class="laptop-lid">
             <div class="laptop-screen">
-              <div class="otouch-screen">
-                <div class="ot-nav-min">
-                  <span class="ot-logo-min">O'touch</span>
-                  <span class="ot-cta-min">Réserver</span>
-                </div>
-                <div class="ot-hero-min">
-                  <div class="ot-leaf-deco">🌿</div>
-                  <p class="ot-eyebrow-min">Martinique · Elsa Pinceau</p>
-                  <h3 class="ot-h1-min">Le bien-être<br>à votre <em>portée</em></h3>
-                  <p class="ot-sub-min">Soins de massage sur mesure.<br>Je me déplace partout en Martinique.</p>
-                  <span class="ot-btn-min">Prendre rendez-vous →</span>
-                </div>
-              </div>
+              <img src="/assets/portfolio/tataku-accueil.webp" width="1250" height="700" alt="" loading="lazy" decoding="async">
             </div>
           </div>
           <div class="laptop-base"></div>
         </div>
       </div>
-
       <div class="work-info">
         <div>
-          <p class="work-tag">UI Design · Booking · Branding</p>
-          <h3 class="work-name">O'touch — Massages Martinique</h3>
+          <p class="work-tag">Application web · UI Design</p>
+          <h3 class="work-name" id="tataku-name">Tataku</h3>
         </div>
-        <span class="work-arrow">Voir →</span>
+        <span class="work-arrow" aria-hidden="true">Voir →</span>
       </div>
-    </div>
+    </a>
 
+    <a class="work-card" id="otouch" href="/projets/otouch" aria-labelledby="otouch-name">
+      <div class="mockup-laptop-wrap">
+        <div class="laptop-outer">
+          <div class="laptop-lid">
+            <div class="laptop-screen">
+              <img src="/assets/portfolio/otouch-accueil.webp" width="1250" height="700" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="laptop-base"></div>
+        </div>
+      </div>
+      <div class="work-info">
+        <div>
+          <p class="work-tag">UI Design · Réservation · Branding</p>
+          <h3 class="work-name" id="otouch-name">O’touch — Massages Martinique</h3>
+        </div>
+        <span class="work-arrow" aria-hidden="true">Voir →</span>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -2874,7 +2541,7 @@
     </div>
 
     <div class="contact-right">
-      <form class="contact-form" id="contactForm">
+      <form class="contact-form" id="contactForm" action="mailto:contact@kreolabs.fr" method="post" enctype="text/plain">
         <div class="form-row">
           <div class="form-group">
             <label for="fname">Prénom</label>
@@ -2888,7 +2555,7 @@
 
         <div class="form-group">
           <label for="femail">Email</label>
-          <input type="email" id="femail" name="femail" placeholder="contact@kreolabs.fr" />
+          <input type="email" id="femail" name="femail" required maxlength="254" placeholder="contact@kreolabs.fr" />
         </div>
 
         <div class="form-group">
@@ -2905,383 +2572,17 @@
 
         <div class="form-group">
           <label for="fmsg">Message</label>
-          <textarea id="fmsg" name="fmsg" placeholder="Décrivez votre projet en quelques lignes…"></textarea>
+          <textarea id="fmsg" name="fmsg" required maxlength="2000" placeholder="Décrivez votre projet en quelques lignes…"></textarea>
         </div>
 
-        <div class="form-success" id="formSuccess">
-          ✓ &nbsp;Message reçu — je reviens vers vous sous 24h.
-        </div>
-
-        <button type="button" class="btn-send" id="sendBtn">
-          <span>Envoyer le message</span>
+        <button type="submit" class="btn-send" id="sendBtn">
+          <span>Préparer le message</span>
           <span>→</span>
         </button>
       </form>
     </div>
   </div>
 </section>
-
-<!-- MODAL MOJI / FAKE EXPERIENCE -->
-<div id="projectModal">
-  <div class="modal-topbar">
-    <div class="modal-project-info">
-      <span class="modal-tag">UI Design · E-commerce · Branding</span>
-      <span class="modal-title">MOJI — Jus naturels de Guyane</span>
-    </div>
-    <button class="modal-close" id="modalCloseBtn">✕ &nbsp;Fermer</button>
-  </div>
-
-  <div class="modal-browser">
-    <div class="modal-browser-bar">
-      <span class="mockup-dot" style="background:#ff5f57"></span>
-      <span class="mockup-dot" style="background:#febc2e"></span>
-      <span class="mockup-dot" style="background:#28c840"></span>
-      <span class="mockup-url">moji-guyane.fr — Case study immersif</span>
-    </div>
-
-    <div class="modal-showcase" id="mojiShowcase">
-
-      <!-- 00 / HERO -->
-      <section class="showcase-panel showcase-hero reveal-on-open">
-        <div class="showcase-hero-copy">
-          <p class="showcase-kicker">MOJI — Jus naturels de Guyane</p>
-          <h2 class="showcase-title">
-            Une identité digitale<br>
-            <em>vivante, premium</em><br>
-            et sensorielle.
-          </h2>
-          <p class="showcase-text">
-            Pour MOJI, l'objectif était de traduire l'énergie brute de la Guyane
-            dans une expérience e-commerce immersive : couleurs organiques,
-            composition éditoriale, hiérarchie claire et mise en valeur produit.
-          </p>
-          <div class="showcase-meta">
-            <div class="showcase-meta-item">
-              <span class="showcase-meta-label">Mission</span>
-              <span class="showcase-meta-value">Branding · UI Design · E-commerce</span>
-            </div>
-            <div class="showcase-meta-item">
-              <span class="showcase-meta-label">Direction</span>
-              <span class="showcase-meta-value">Nature luxuriante · fraîcheur · authenticité</span>
-            </div>
-            <div class="showcase-meta-item">
-              <span class="showcase-meta-label">Stack</span>
-              <span class="showcase-meta-value">HTML · CSS · JS · Google Sheets API</span>
-            </div>
-          </div>
-        </div>
-        <div class="showcase-hero-art">
-          <div class="moji-poster">
-            <div class="moji-poster-badge">100% Naturel</div>
-            <div class="moji-poster-fruits">
-              <span>🥭</span><span>🍍</span><span>🌺</span><span>🍋</span>
-            </div>
-            <h3>Le goût de la<br><em>Guyane.</em></h3>
-            <p>Jus frais pressés, issus de notre terre</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 01 / DIRECTION ARTISTIQUE -->
-      <section class="showcase-panel reveal-on-open">
-        <div class="showcase-section-head">
-          <p class="showcase-mini">01 / Direction artistique</p>
-          <h3>Un univers qui mélange naturel, chaleur et impact visuel</h3>
-          <p>La palette combine un vert profond, un or chaleureux et des tonalités crème pour donner une sensation à la fois premium et organique.</p>
-        </div>
-        <div class="mood-grid">
-          <article class="mood-card tall">
-            <span class="mood-label">Palette</span>
-            <div class="palette-stack">
-              <span style="background:#0D1F17"></span>
-              <span style="background:#1D4D37"></span>
-              <span style="background:#C9A84C"></span>
-              <span style="background:#F5F0E8"></span>
-            </div>
-            <p>Des contrastes forts pour faire ressortir la fraîcheur et la rareté produit.</p>
-          </article>
-          <article class="mood-card">
-            <span class="mood-label">Ton</span>
-            <h4>Brut mais élégant</h4>
-            <p>Une écriture simple, directe, sensorielle — sans surcharger l'expérience.</p>
-          </article>
-          <article class="mood-card">
-            <span class="mood-label">UX</span>
-            <h4>Lecture instantanée</h4>
-            <p>Hero fort, bénéfices visibles, CTA clairs et produits rapidement accessibles.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- 02 / VITRINE PRODUIT avec sélecteur de volume DYNAMIQUE -->
-      <section class="showcase-panel reveal-on-open">
-        <div class="showcase-section-head">
-          <p class="showcase-mini">02 / Mise en avant produit</p>
-          <h3>Une vitrine pensée pour donner envie dès le premier scroll</h3>
-          <p>Chaque produit affiche en temps réel son prix selon le format choisi — interface identique au vrai site.</p>
-        </div>
-        <div class="product-stage">
-          <article class="product-card-featured" style="position:relative">
-            <div class="product-card-glow"></div>
-            <div class="product-icon">🥭</div>
-            <span class="product-chip">Best-seller</span>
-            <h4>Mangue Passion</h4>
-            <p style="margin-bottom:1rem">Texture dense, notes tropicales, finale lumineuse.</p>
-            <!-- Sélecteur volume dynamique -->
-            <div style="display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap">
-              <button onclick="mojiSetVol(this,'Mangue Passion','33 CL','4,00€')" class="moji-vol-btn moji-vol-active" style="font-family:DM Sans,sans-serif;font-size:0.72rem;padding:0.35rem 0.8rem;border:1.5px solid #C9A84C;background:rgba(201,168,76,0.1);color:#C9A84C;border-radius:2px;cursor:pointer;letter-spacing:0.06em">33 CL — 4,00€</button>
-              <button onclick="mojiSetVol(this,'Mangue Passion','1 L','8,00€')" class="moji-vol-btn" style="font-family:DM Sans,sans-serif;font-size:0.72rem;padding:0.35rem 0.8rem;border:1px solid rgba(245,240,232,0.2);background:transparent;color:rgba(245,240,232,0.5);border-radius:2px;cursor:pointer;letter-spacing:0.06em">1 L — 8,00€</button>
-            </div>
-            <strong id="mojiPriceMangue" style="font-size:1.4rem;color:#C9A84C;font-family:'Space Mono',monospace">4,00€</strong>
-          </article>
-          <div class="product-card-list">
-            <!-- Oseille Pays Gingembre -->
-            <article class="product-mini-card" style="flex-direction:column;align-items:flex-start;gap:0.5rem">
-              <div style="display:flex;align-items:center;gap:0.75rem;width:100%">
-                <span class="product-mini-icon">🌿</span>
-                <div style="flex:1">
-                  <h5>Oseille Pays Gingembre</h5>
-                  <p>Vivant et énergisant</p>
-                </div>
-                <strong id="mojiPriceOseille">2,50€</strong>
-              </div>
-              <div style="display:flex;gap:0.4rem">
-                <button onclick="mojiSetVol(this,'Oseille','33 CL','2,50€')" class="moji-vol-btn moji-vol-active" style="font-family:DM Sans,sans-serif;font-size:0.65rem;padding:0.25rem 0.55rem;border:1.5px solid #C9A84C;background:rgba(201,168,76,0.1);color:#C9A84C;border-radius:2px;cursor:pointer">33 CL</button>
-                <button onclick="mojiSetVol(this,'Oseille','1 L','7,00€')" class="moji-vol-btn" style="font-family:DM Sans,sans-serif;font-size:0.65rem;padding:0.25rem 0.55rem;border:1px solid rgba(245,240,232,0.2);background:transparent;color:rgba(245,240,232,0.5);border-radius:2px;cursor:pointer">1 L</button>
-              </div>
-            </article>
-            <!-- Prune de Cythere -->
-            <article class="product-mini-card" style="flex-direction:column;align-items:flex-start;gap:0.5rem">
-              <div style="display:flex;align-items:center;gap:0.75rem;width:100%">
-                <span class="product-mini-icon">🍑</span>
-                <div style="flex:1">
-                  <h5>Prune de Cythere</h5>
-                  <p>Acidulée, rafraîchissante</p>
-                </div>
-                <strong id="mojiPricePrune">2,50€</strong>
-              </div>
-              <div style="display:flex;gap:0.4rem">
-                <button onclick="mojiSetVol(this,'Prune','33 CL','2,50€')" class="moji-vol-btn moji-vol-active" style="font-family:DM Sans,sans-serif;font-size:0.65rem;padding:0.25rem 0.55rem;border:1.5px solid #C9A84C;background:rgba(201,168,76,0.1);color:#C9A84C;border-radius:2px;cursor:pointer">33 CL</button>
-                <button onclick="mojiSetVol(this,'Prune','1 L','7,00€')" class="moji-vol-btn" style="font-family:DM Sans,sans-serif;font-size:0.65rem;padding:0.25rem 0.55rem;border:1px solid rgba(245,240,232,0.2);background:transparent;color:rgba(245,240,232,0.5);border-radius:2px;cursor:pointer">1 L</button>
-              </div>
-            </article>
-            <!-- Cerise -->
-            <article class="product-mini-card" style="flex-direction:column;align-items:flex-start;gap:0.5rem">
-              <div style="display:flex;align-items:center;gap:0.75rem;width:100%">
-                <span class="product-mini-icon">🍒</span>
-                <div style="flex:1">
-                  <h5>Cerise de Guyane</h5>
-                  <p>Douce et légèrement acidulée</p>
-                </div>
-                <strong id="mojiPriceCerise">2,50€</strong>
-              </div>
-              <div style="display:flex;gap:0.4rem">
-                <button onclick="mojiSetVol(this,'Cerise','33 CL','2,50€')" class="moji-vol-btn moji-vol-active" style="font-family:DM Sans,sans-serif;font-size:0.65rem;padding:0.25rem 0.55rem;border:1.5px solid #C9A84C;background:rgba(201,168,76,0.1);color:#C9A84C;border-radius:2px;cursor:pointer">33 CL</button>
-                <button onclick="mojiSetVol(this,'Cerise','1 L','7,00€')" class="moji-vol-btn" style="font-family:DM Sans,sans-serif;font-size:0.65rem;padding:0.25rem 0.55rem;border:1px solid rgba(245,240,232,0.2);background:transparent;color:rgba(245,240,232,0.5);border-radius:2px;cursor:pointer">1 L</button>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03 / STOCK EN TEMPS RÉEL -->
-      <section class="showcase-panel reveal-on-open">
-        <div class="showcase-section-head">
-          <p class="showcase-mini">03 / Stock synchronisé</p>
-          <h3>La disponibilité s'affiche en temps réel depuis Google Sheets</h3>
-          <p>Un tableur suffit à gérer l'inventaire. Le site se synchronise toutes les 30 secondes — aucun back-office complexe.</p>
-        </div>
-        <div class="mood-grid" style="grid-template-columns:repeat(3,1fr);gap:1.25rem">
-          <article class="mood-card" style="text-align:center;padding:2rem 1.5rem">
-            <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#7AC943;box-shadow:0 0 8px rgba(122,201,67,0.5);margin-bottom:1rem"></span>
-            <h4 style="color:#7AC943;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem">En stock</h4>
-            <p>Disponible à la commande. Le bouton WhatsApp est actif.</p>
-          </article>
-          <article class="mood-card" style="text-align:center;padding:2rem 1.5rem">
-            <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#C9A84C;box-shadow:0 0 8px rgba(201,168,76,0.5);margin-bottom:1rem"></span>
-            <h4 style="color:#C9A84C;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem">Stock limité</h4>
-            <p>Moins de 15 unités restantes. Urgence signalée visuellement.</p>
-          </article>
-          <article class="mood-card" style="text-align:center;padding:2rem 1.5rem">
-            <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#E05533;box-shadow:0 0 8px rgba(224,85,51,0.5);margin-bottom:1rem"></span>
-            <h4 style="color:#E05533;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem">Rupture</h4>
-            <p>Bouton désactivé automatiquement. Mise à jour côté tableur suffit.</p>
-          </article>
-        </div>
-        <!-- Barre de stock simulée -->
-        <div style="background:rgba(26,61,43,0.35);border:1px solid rgba(201,168,76,0.12);border-radius:3px;padding:1.5rem;margin-top:1.25rem">
-          <p style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:#C9A84C;margin-bottom:1.25rem">Niveaux de stock — simulation live</p>
-          <div style="display:flex;flex-direction:column;gap:0.9rem">
-            <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem"><span style="font-size:0.8rem;opacity:0.7">Mangue Passion</span><span style="font-size:0.75rem;color:#7AC943">20 u.</span></div><div style="height:3px;background:rgba(255,255,255,0.08);border-radius:2px"><div style="width:20%;height:100%;background:#7AC943;border-radius:2px"></div></div></div>
-            <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem"><span style="font-size:0.8rem;opacity:0.7">Oseille Pays Gingembre</span><span style="font-size:0.75rem;color:#7AC943">50 u.</span></div><div style="height:3px;background:rgba(255,255,255,0.08);border-radius:2px"><div style="width:50%;height:100%;background:#7AC943;border-radius:2px"></div></div></div>
-            <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem"><span style="font-size:0.8rem;opacity:0.7">Ananas Avoine</span><span style="font-size:0.75rem;color:#C9A84C">15 u.</span></div><div style="height:3px;background:rgba(255,255,255,0.08);border-radius:2px"><div style="width:15%;height:100%;background:#C9A84C;border-radius:2px"></div></div></div>
-            <div><div style="display:flex;justify-content:space-between;margin-bottom:0.3rem"><span style="font-size:0.8rem;opacity:0.7">Cerise Gingembre</span><span style="font-size:0.75rem;color:#E05533">0 u.</span></div><div style="height:3px;background:rgba(255,255,255,0.08);border-radius:2px"><div style="width:0%;height:100%;background:#E05533;border-radius:2px"></div></div></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 04 / COMMANDE WHATSAPP -->
-      <section class="showcase-panel reveal-on-open">
-        <div class="showcase-section-head">
-          <p class="showcase-mini">04 / Tunnel de commande</p>
-          <h3>Commander en 30 secondes via WhatsApp</h3>
-          <p>Zéro friction, zéro compte obligatoire. Le client choisit son format, clique sur Commander — WhatsApp s'ouvre avec le message pré-rempli.</p>
-        </div>
-        <div class="screen-row">
-          <article class="fake-screen">
-            <div class="fake-screen-top"><span></span><span></span><span></span><p>Fiche produit</p></div>
-            <div class="fake-screen-body" style="background:linear-gradient(160deg,#153526 0%,#0D1F17 70%);padding:1.2rem">
-              <p style="font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:#C9A84C;margin-bottom:0.5rem">Mangue Passion</p>
-              <p style="font-size:0.75rem;opacity:0.55;margin-bottom:1rem;line-height:1.5">Exotique et ultra fruité.</p>
-              <div style="display:flex;gap:0.4rem;margin-bottom:0.9rem">
-                <span style="border:1.5px solid #C9A84C;background:rgba(201,168,76,0.1);color:#C9A84C;font-size:0.62rem;padding:0.25rem 0.55rem;border-radius:2px">33 CL — 4,00€</span>
-                <span style="border:1px solid rgba(245,240,232,0.15);color:rgba(245,240,232,0.35);font-size:0.62rem;padding:0.25rem 0.55rem;border-radius:2px">1 L — 8,00€</span>
-              </div>
-              <div style="background:#25D366;color:#fff;font-size:0.68rem;padding:0.55rem;border-radius:2px;text-align:center;font-weight:500">📲 Commander sur WhatsApp</div>
-            </div>
-          </article>
-          <article class="fake-screen">
-            <div class="fake-screen-top"><span></span><span></span><span></span><p>WhatsApp ouvert</p></div>
-            <div class="fake-screen-body" style="background:#0D1F17;padding:1.2rem;display:flex;flex-direction:column;gap:0.75rem">
-              <div style="background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.2);border-radius:6px;padding:0.75rem">
-                <p style="font-size:0.65rem;color:#25D366;margin-bottom:0.3rem">Message pré-rempli</p>
-                <p style="font-size:0.72rem;opacity:0.7;line-height:1.5">"Bonjour MOJI ! Je voudrais commander : Mangue Passion - 33 CL - 4,00€"</p>
-              </div>
-              <div style="background:rgba(26,61,43,0.4);border-radius:6px;padding:0.75rem">
-                <p style="font-size:0.65rem;opacity:0.4">MOJI répond sous 30 min · Livraison Guyane</p>
-              </div>
-            </div>
-          </article>
-          <article class="fake-screen">
-            <div class="fake-screen-top"><span></span><span></span><span></span><p>Compte client</p></div>
-            <div class="fake-screen-body" style="background:linear-gradient(160deg,#153526,#0D1F17);padding:1.2rem">
-              <p style="font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:#C9A84C;margin-bottom:0.75rem">Espace personnel</p>
-              <div style="display:flex;flex-direction:column;gap:0.5rem">
-                <div style="background:rgba(26,61,43,0.5);border:1px solid rgba(201,168,76,0.12);border-radius:2px;padding:0.5rem 0.7rem;font-size:0.65rem;opacity:0.75">📦 Mes commandes</div>
-                <div style="background:rgba(26,61,43,0.5);border:1px solid rgba(201,168,76,0.12);border-radius:2px;padding:0.5rem 0.7rem;font-size:0.65rem;opacity:0.75">♡ Mes favoris</div>
-                <div style="background:rgba(26,61,43,0.5);border:1px solid rgba(201,168,76,0.12);border-radius:2px;padding:0.5rem 0.7rem;font-size:0.65rem;opacity:0.75">👤 Mon profil</div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 05 / SEO -->
-      <section class="showcase-panel reveal-on-open">
-        <div class="showcase-section-head">
-          <p class="showcase-mini">05 / Visibilité &amp; SEO</p>
-          <h3>À quoi sert un beau site s'il reste invisible ?</h3>
-          <p>Le SEO n'est pas une option : c'est la fondation qui détermine si le site sera trouvé ou ignoré. Chaque ligne de code a été pensée pour Google.</p>
-        </div>
-        <div class="mood-grid" style="grid-template-columns:1fr 1fr 1fr">
-          <article class="mood-card">
-            <span class="mood-label">Balises &amp; structure</span>
-            <h4>Un code lisible par les moteurs</h4>
-            <p>Balises sémantiques, H1 → H3 hiérarchisés, meta description, attributs alt — Google comprend immédiatement le sujet et sait à qui recommander la page.</p>
-          </article>
-          <article class="mood-card">
-            <span class="mood-label">Performance</span>
-            <h4>Chargement &lt; 1 seconde</h4>
-            <p>Aucun CMS lourd, aucun plugin superflu. Code sur mesure = site rapide. Un avantage SEO direct : Google favorise les sites rapides dans ses résultats.</p>
-          </article>
-          <article class="mood-card">
-            <span class="mood-label">Visibilité locale</span>
-            <h4>Apparaître dans les recherches de proximité</h4>
-            <p>Quand un utilisateur cherche "jus près de moi" ou "commerce Cayenne", le site remonte. L'adresse, le numéro et la zone sont intégrés pour capter la clientèle locale.</p>
-          </article>
-        </div>
-        <!-- Schema.org / Open Graph preview -->
-        <div style="background:rgba(26,61,43,0.35);border:1px solid rgba(201,168,76,0.12);border-radius:3px;padding:1.5rem;margin-top:1.25rem">
-          <p style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:#C9A84C;margin-bottom:1rem">Aperçu Google — résultat de recherche</p>
-          <div style="background:#fff;border-radius:4px;padding:1rem 1.25rem;max-width:560px">
-            <p style="font-size:0.75rem;color:#1a0dab;margin-bottom:0.15rem;font-weight:500">MOJI — Jus naturels de Guyane | moji-guyane.fr</p>
-            <p style="font-size:0.68rem;color:#006621;margin-bottom:0.3rem">https://moji-guyane.fr</p>
-            <p style="font-size:0.68rem;color:#545454;line-height:1.5">Jus frais pressés chaque matin, issus des fruits de Guyane. 100% naturel, sans additifs. 7 saveurs disponibles. Livraison en Guyane.</p>
-          </div>
-          <p style="font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:#C9A84C;margin-top:1.25rem;margin-bottom:1rem">Schema.org LocalBusiness</p>
-          <pre style="font-size:0.7rem;color:rgba(245,240,232,0.55);line-height:1.7;overflow-x:auto;background:rgba(0,0,0,0.3);padding:0.75rem;border-radius:2px">{ "@type": "LocalBusiness",
-  "name": "MOJI",
-  "address": "Guyane française",
-  "telephone": "+594 694 24 05 43",
-  "priceRange": "€" }</pre>
-        </div>
-      </section>
-
-      <!-- 06 / STACK TECHNIQUE -->
-      <section class="showcase-panel reveal-on-open">
-        <div class="showcase-section-head">
-          <p class="showcase-mini">06 / Stack technique</p>
-          <h3>Un écosystème e-commerce complet, sans back-office complexe</h3>
-        </div>
-        <div class="screen-row">
-          <article class="fake-screen">
-            <div class="fake-screen-top"><span></span><span></span><span></span><p>Architecture</p></div>
-            <div class="fake-screen-body" style="background:#0D1F17;padding:1.25rem">
-              <div style="display:flex;flex-direction:column;gap:0.65rem;font-size:0.72rem">
-                <div style="display:flex;align-items:center;gap:0.6rem"><span style="color:#7AC943;font-weight:700">→</span><span style="opacity:0.8">HTML / CSS / JS vanilla</span></div>
-                <div style="display:flex;align-items:center;gap:0.6rem"><span style="color:#7AC943;font-weight:700">→</span><span style="opacity:0.8">Google Sheets comme base de données stock</span></div>
-                <div style="display:flex;align-items:center;gap:0.6rem"><span style="color:#7AC943;font-weight:700">→</span><span style="opacity:0.8">WhatsApp API pour les commandes</span></div>
-                <div style="display:flex;align-items:center;gap:0.6rem"><span style="color:#7AC943;font-weight:700">→</span><span style="opacity:0.8">Google OAuth pour les comptes clients</span></div>
-                <div style="display:flex;align-items:center;gap:0.6rem"><span style="color:#7AC943;font-weight:700">→</span><span style="opacity:0.8">Sync stock auto toutes les 30 secondes</span></div>
-              </div>
-            </div>
-          </article>
-          <article class="fake-screen">
-            <div class="fake-screen-top"><span></span><span></span><span></span><p>Google Sheets → Site</p></div>
-            <div class="fake-screen-body" style="background:#0D1F17;padding:1.25rem">
-              <p style="font-size:0.65rem;color:#C9A84C;margin-bottom:0.75rem;letter-spacing:0.1em;text-transform:uppercase">Tableur de stock</p>
-              <table style="width:100%;border-collapse:collapse;font-size:0.68rem">
-                <tr style="color:#C9A84C;opacity:0.7"><td style="padding:0.3rem 0.5rem">Produit</td><td style="padding:0.3rem 0.5rem">Stock</td><td style="padding:0.3rem 0.5rem">Statut</td></tr>
-                <tr style="border-top:1px solid rgba(201,168,76,0.1)"><td style="padding:0.3rem 0.5rem;opacity:0.7">Mangue Passion</td><td style="padding:0.3rem 0.5rem;opacity:0.7">20</td><td style="padding:0.3rem 0.5rem;color:#7AC943">✓ dispo</td></tr>
-                <tr style="border-top:1px solid rgba(201,168,76,0.1)"><td style="padding:0.3rem 0.5rem;opacity:0.7">Ananas Avoine</td><td style="padding:0.3rem 0.5rem;opacity:0.7">15</td><td style="padding:0.3rem 0.5rem;color:#C9A84C">⚠ limité</td></tr>
-                <tr style="border-top:1px solid rgba(201,168,76,0.1)"><td style="padding:0.3rem 0.5rem;opacity:0.7">Cerise Gingembre</td><td style="padding:0.3rem 0.5rem;opacity:0.7">0</td><td style="padding:0.3rem 0.5rem;color:#E05533">✕ rupture</td></tr>
-              </table>
-            </div>
-          </article>
-          <article class="fake-screen">
-            <div class="fake-screen-top"><span></span><span></span><span></span><p>Résultat côté client</p></div>
-            <div class="fake-screen-body" style="background:linear-gradient(160deg,#153526,#0D1F17);padding:1.25rem;display:flex;flex-direction:column;gap:0.6rem">
-              <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(122,201,67,0.08);border:1px solid rgba(122,201,67,0.2);border-radius:2px;padding:0.6rem 0.75rem">
-                <span style="font-size:0.7rem;opacity:0.8">🥭 Mangue Passion</span>
-                <span style="font-size:0.65rem;color:#7AC943;background:rgba(122,201,67,0.15);padding:0.2rem 0.5rem;border-radius:1px">En stock</span>
-              </div>
-              <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.2);border-radius:2px;padding:0.6rem 0.75rem">
-                <span style="font-size:0.7rem;opacity:0.8">🍍 Ananas Avoine</span>
-                <span style="font-size:0.65rem;color:#C9A84C;background:rgba(201,168,76,0.15);padding:0.2rem 0.5rem;border-radius:1px">Limité</span>
-              </div>
-              <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(224,85,51,0.08);border:1px solid rgba(224,85,51,0.2);border-radius:2px;padding:0.6rem 0.75rem">
-                <span style="font-size:0.7rem;opacity:0.8">🍒 Cerise Gingembre</span>
-                <span style="font-size:0.65rem;color:#E05533;background:rgba(224,85,51,0.15);padding:0.2rem 0.5rem;border-radius:1px">Rupture</span>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 07 / CLOSING -->
-      <section class="showcase-panel showcase-closing reveal-on-open">
-        <div class="closing-card">
-          <p class="showcase-mini">07 / Résultat</p>
-          <h3>Un écosystème e-commerce complet, livré clé en main</h3>
-          <p>
-            MOJI dispose aujourd'hui d'un site qui convertit : catalogue produit
-            avec disponibilité temps réel, commande en 30 secondes via WhatsApp,
-            espace client avec comptes et favoris, gestion des stocks depuis un tableur,
-            et un SEO qui positionne la marque sur les recherches locales.
-            Le tout conçu pour scaler — intégration CRM, authentification cloud
-            et campagnes de relance prêtes à être activées dès que le volume le justifie.
-            Un outil de croissance, pas une vitrine statique.
-          </p>
-          <button class="btn-send" type="button" id="modalCloseBottom">
-            <span>Fermer le projet</span>
-            <span>→</span>
-          </button>
-        </div>
-      </section>
-
-    </div>
-  </div>
-</div>
 
 <!-- MODAL O'TOUCH -->
 <div id="otouchModal">
@@ -3758,89 +3059,10 @@
     el.style.transitionDelay = `${i * 0.08}s`;
   });
 
-  // ── PROJECT MODAL / FAKE EXPERIENCE ────────
-  (function () {
-    const modal = document.getElementById('projectModal');
-    const mojiCard = document.getElementById('mojiCard');
-    const closeTop = document.getElementById('modalCloseBtn');
-    const closeBottom = document.getElementById('modalCloseBottom');
-    const showcase = document.getElementById('mojiShowcase');
-
-    if (!modal || !mojiCard || !showcase) return;
-
-    const revealItems = modal.querySelectorAll('.reveal-on-open');
-
-    let revealObserver = null;
-
-    function initReveal() {
-      if (revealObserver) {
-        revealObserver.disconnect();
-      }
-
-      revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-          }
-        });
-      }, {
-        root: showcase,
-        threshold: 0.18
-      });
-
-      revealItems.forEach((item, index) => {
-        item.classList.remove('is-visible');
-        item.style.transitionDelay = `${index * 0.08}s`;
-        revealObserver.observe(item);
-      });
-
-      if (revealItems[0]) {
-        requestAnimationFrame(() => {
-          revealItems[0].classList.add('is-visible');
-        });
-      }
-    }
-
-    function openProject() {
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      showcase.scrollTop = 0;
-      initReveal();
-    }
-
-    function closeProject() {
-      modal.classList.remove('open');
-      document.body.style.overflow = '';
-
-      if (revealObserver) {
-        revealObserver.disconnect();
-        revealObserver = null;
-      }
-    }
-
-    if (mojiCard) {
-      mojiCard.addEventListener('click', openProject);
-    }
-
-    if (closeTop) {
-      closeTop.addEventListener('click', closeProject);
-    }
-
-    if (closeBottom) {
-      closeBottom.addEventListener('click', closeProject);
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('open')) {
-        closeProject();
-      }
-    });
-  })();
-
   // ── MODAL O'TOUCH ───────────────────────────
   (function () {
     const modal = document.getElementById('otouchModal');
-    const otouchCard = document.getElementById('otouchCard');
+    const otouchCard = document.getElementById('otouch');
     const closeTop = document.getElementById('otouchCloseBtn');
     const closeBottom = document.getElementById('otouchCloseBottom');
     const showcase = document.getElementById('otouchShowcase');
@@ -3881,73 +3103,20 @@
       modal.classList.remove('open');
       document.body.style.overflow = '';
       if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
+      otouchCard.focus();
     }
 
-    otouchCard.addEventListener('click', openOtouch);
+    otouchCard.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+      event.preventDefault();
+      openOtouch();
+      closeTop?.focus();
+    });
     if (closeTop) closeTop.addEventListener('click', closeOtouch);
     if (closeBottom) closeBottom.addEventListener('click', closeOtouch);
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && modal.classList.contains('open')) closeOtouch();
-    });
-  })();
-
-  // ── MOJI VOLUME SELECTOR ───────────────────
-  var mojiPriceIds = {
-    'Mangue Passion': 'mojiPriceMangue',
-    'Oseille': 'mojiPriceOseille',
-    'Prune': 'mojiPricePrune',
-    'Cerise': 'mojiPriceCerise'
-  };
-  function mojiSetVol(btn, product, label, price) {
-    // Update price display
-    var priceId = mojiPriceIds[product];
-    if (priceId) {
-      var el = document.getElementById(priceId);
-      if (el) el.textContent = price;
-    }
-    // Toggle button states within the same row
-    var row = btn.parentNode;
-    var btns = row.querySelectorAll('.moji-vol-btn');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.remove('moji-vol-active');
-      btns[i].style.border = '1px solid rgba(245,240,232,0.2)';
-      btns[i].style.background = 'transparent';
-      btns[i].style.color = 'rgba(245,240,232,0.5)';
-    }
-    btn.classList.add('moji-vol-active');
-    btn.style.border = '1.5px solid #C9A84C';
-    btn.style.background = 'rgba(201,168,76,0.1)';
-    btn.style.color = '#C9A84C';
-  }
-
-  // ── FORM SUBMIT ────────────────────────────
-  (function() {
-    const btn = document.getElementById('sendBtn');
-    const form = document.getElementById('contactForm');
-    const success = document.getElementById('formSuccess');
-    if (!btn || !form || !success) return;
-
-    btn.addEventListener('click', () => {
-      const email = form.femail.value.trim();
-      const msg = form.fmsg.value.trim();
-
-      form.femail.style.borderColor = 'rgba(200,255,0,0.15)';
-      form.fmsg.style.borderColor = 'rgba(200,255,0,0.15)';
-
-      if (!email || !msg) {
-        form.femail.style.borderColor = !email ? 'var(--ember)' : 'rgba(200,255,0,0.15)';
-        form.fmsg.style.borderColor = !msg ? 'var(--ember)' : 'rgba(200,255,0,0.15)';
-        return;
-      }
-
-      btn.style.opacity = '0.5';
-      btn.style.pointerEvents = 'none';
-
-      setTimeout(() => {
-        success.style.display = 'flex';
-        btn.style.display = 'none';
-      }, 600);
     });
   })();
 
@@ -3986,5 +3155,6 @@
     });
   })();
 </script>
+<script src="/assets/contact.js" defer></script>
 </body>
 </html>

@@ -6,13 +6,22 @@
           <changefreq>monthly</changefreq>
     </url>
     <url>
-          <loc>https://www.kreolabs.fr/tarifs.html</loc>
+          <loc>https://www.kreolabs.fr/tarifs</loc>
           <priority>0.8</priority>
           <changefreq>monthly</changefreq>
     </url>
     <url>
-          <loc>https://www.kreolabs.fr/cgv.html</loc>
+          <loc>https://www.kreolabs.fr/cgv</loc>
           <priority>0.5</priority>
           <changefreq>yearly</changefreq>
+    </url>
+    <url>
+          <loc>https://www.kreolabs.fr/projets/tataku</loc>
+    </url>
+    <url>
+          <loc>https://www.kreolabs.fr/projets/moji-guyane</loc>
+    </url>
+    <url>
+          <loc>https://www.kreolabs.fr/projets/otouch</loc>
     </url>
 </urlset>
