@@ -1,4 +1,12 @@
 const contactForm = document.querySelector('#contactForm');
+const projectType = contactForm.elements.ftype;
+
+for (const link of document.querySelectorAll('.hero-project-choice[data-project]')) {
+  link.addEventListener('click', () => {
+    projectType.value = link.dataset.project;
+    projectType.focus({ preventScroll: true });
+  });
+}
 
 contactForm.addEventListener('submit', (event) => {
   event.preventDefault();
